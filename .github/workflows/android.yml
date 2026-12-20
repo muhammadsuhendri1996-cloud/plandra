@@ -1,0 +1,65 @@
+name: Bangun APK Plandra
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'LICENSE'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Pasang dependensi
+        run: npm install
+
+      - name: Siapkan berkas web
+        run: |
+          mkdir -p www
+          cp index.html manifest.webmanifest icon-192.png icon-512.png logo.png www/
+
+      - name: Buat proyek Android
+        run: npx cap add android
+
+      - name: Buat ikon aplikasi
+        continue-on-error: true
+        run: |
+          mkdir -p assets
+          cp icon-1024.png assets/icon-only.png
+          cp icon-1024.png assets/icon-foreground.png
+          cp icon-bg.png assets/icon-background.png
+          npx @capacitor/assets generate --android
+
+      - name: Izin notifikasi Android
+        run: |
+          F=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#&\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />#' "$F"
+          grep -q POST_NOTIFICATIONS "$F"
+
+      - name: Sinkronkan proyek
+        run: npx cap sync android
+
+      - name: Bangun APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Simpan APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: plandra-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
