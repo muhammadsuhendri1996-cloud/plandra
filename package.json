@@ -1,0 +1,16 @@
+{
+  "name": "plandra",
+  "version": "1.1.0",
+  "description": "Plandra, planner oleh PH Labs",
+  "private": true,
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/local-notifications": "^6.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0"
+  }
+}

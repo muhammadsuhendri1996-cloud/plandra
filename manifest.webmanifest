@@ -1,0 +1,16 @@
+{
+  "name": "Plandra",
+  "short_name": "Plandra",
+  "description": "Planner harian, mingguan, dan bulanan dengan tanggal merah Indonesia.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "id",
+  "background_color": "#E4EFFD",
+  "theme_color": "#2468C8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
